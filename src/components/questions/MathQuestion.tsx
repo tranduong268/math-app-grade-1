@@ -75,14 +75,13 @@ const StandardMathDisplay: React.FC<QuestionComponentProps<StandardMathQuestion>
   return (
     <div ref={containerRef} className="w-full flex flex-col items-center justify-center gap-y-12">
       {question.variant === 'vertical' ? (
-        <div className="flex flex-col items-end gap-y-2 text-right pr-4">
-          <div className="flex flex-row items-center justify-end w-full space-x-6">
-            <span className={`${operatorClasses} opacity-0`}>{question.operator}</span>
-            {renderSlot(question.operand1True, 'operand1')}
-          </div>
-          <div className="flex flex-row items-center justify-end w-full space-x-6">
+        <div className="flex flex-col items-end text-right pr-4">
+          <div className="flex flex-row items-center gap-x-6 justify-end w-full mb-1">
             <span className={operatorClasses}>{question.operator}</span>
-            {renderSlot(question.operand2True, 'operand2')}
+            <div className="flex flex-col items-end gap-y-2">
+              {renderSlot(question.operand1True, 'operand1')}
+              {renderSlot(question.operand2True, 'operand2')}
+            </div>
           </div>
           <div className="w-full border-t-4 border-slate-700 my-2"></div>
           <div className="flex justify-end w-full">

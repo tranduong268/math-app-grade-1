@@ -74,7 +74,8 @@ const MainMenu: React.FC<MainMenuProps> = ({ onStartGame, onShowReview, totalSta
       { mode: GameMode.COMPARISON, text: GameMode.COMPARISON, emoji: COMPARISON_ICON, bgColorClass: 'bg-blue-400' },
       // Will add NUMBER_BOND conditionally
       { mode: GameMode.NUMBER_PYRAMID, text: GameMode.NUMBER_PYRAMID, emoji: '🔺', bgColorClass: 'bg-orange-400' },
-      { mode: GameMode.VERTICAL_MATH, text: GameMode.VERTICAL_MATH, emoji: '📝', bgColorClass: 'bg-indigo-300' },
+      { mode: GameMode.VERTICAL_ADDITION, text: GameMode.VERTICAL_ADDITION, emoji: '📝', bgColorClass: 'bg-indigo-300' },
+      { mode: GameMode.VERTICAL_SUBTRACTION, text: GameMode.VERTICAL_SUBTRACTION, emoji: '✍️', bgColorClass: 'bg-violet-300' },
       { mode: GameMode.MATH_MATCHING, text: GameMode.MATH_MATCHING, emoji: '🧩', bgColorClass: 'bg-emerald-400' },
       { mode: GameMode.MISSING_SIGN, text: GameMode.MISSING_SIGN, emoji: '❓', bgColorClass: 'bg-amber-500' },
       { mode: GameMode.NUMBER_SEQUENCE, text: GameMode.NUMBER_SEQUENCE, emoji: getRandomNumberSequenceIcon(), bgColorClass: 'bg-pink-400' },

@@ -105,8 +105,11 @@ export const generateSingleQuestion = async (
           case GameMode.NUMBER_PYRAMID:
             question = generateNumberPyramidQuestion(difficulty, existingSignatures);
             break;
-          case GameMode.VERTICAL_MATH:
-            question = generateVerticalMathQuestion(difficulty, existingSignatures);
+          case GameMode.VERTICAL_ADDITION:
+            question = generateVerticalMathQuestion(difficulty, existingSignatures, '+');
+            break;
+          case GameMode.VERTICAL_SUBTRACTION:
+            question = generateVerticalMathQuestion(difficulty, existingSignatures, '-');
             break;
           case GameMode.MISSING_SIGN:
             question = generateMissingSignQuestion(difficulty, existingSignatures);

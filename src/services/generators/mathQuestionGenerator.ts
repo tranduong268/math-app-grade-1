@@ -138,7 +138,7 @@ const generateStandardMathQuestion = (
         if (!existingSignatures.has(signature)) {
             existingSignatures.add(signature);
             return {
-                id: generateId(), type: 'math', mode: isVertical ? GameMode.VERTICAL_MATH : (operator === '+' ? GameMode.ADDITION : GameMode.SUBTRACTION),
+                id: generateId(), type: 'math', mode: isVertical ? (operator === '+' ? GameMode.VERTICAL_ADDITION : GameMode.VERTICAL_SUBTRACTION) : (operator === '+' ? GameMode.ADDITION : GameMode.SUBTRACTION),
                 difficulty, operator, promptText: 'Bé hãy điền số còn thiếu vào phép tính:',
                 variant: isVertical ? 'vertical' : 'standard', ...qData
             };
@@ -149,10 +149,11 @@ const generateStandardMathQuestion = (
 
 export const generateVerticalMathQuestion = (
   difficulty: DifficultyLevel,
-  existingSignatures: Set<string>
+  existingSignatures: Set<string>,
+  operator?: '+' | '-'
 ): StandardMathQuestion | null => {
-  const operator = Math.random() > 0.5 ? '+' : '-';
-  return generateStandardMathQuestion(difficulty, operator, existingSignatures, { isVertical: true } as any);
+  const chosenOperator = operator || (Math.random() > 0.5 ? '+' : '-');
+  return generateStandardMathQuestion(difficulty, chosenOperator, existingSignatures, { isVertical: true } as any);
 };
 
 
